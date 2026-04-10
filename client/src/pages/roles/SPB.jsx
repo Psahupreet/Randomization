@@ -3,7 +3,7 @@ import API from '../../utils/api';
 import ImagePreviewModal from '../../components/ImagePreviewModal';
 
 export default function SPBPage() {
-  const fileBaseUrl = (import.meta.env.VITE_API_BASE || 'http://localhost:4000/api').replace(/\/api\/?$/, '');
+  const fileBaseUrl = (import.meta.env.VITE_API_BASE || 'http://localhost:5000/api').replace(/\/api\/?$/, '');
   const [subs, setSubs] = useState([]);
   const [labs, setLabs] = useState([]);
   const [mySamples, setMySamples] = useState([]);

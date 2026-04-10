@@ -5,7 +5,7 @@ import ImagePreviewModal from '../../components/ImagePreviewModal';
 const OTHER_PROJECT_VALUE = '__OTHER__';
 
 export default function SQMPage({ options, user }) {
-  const fileBaseUrl = (import.meta.env.VITE_API_BASE || 'http://localhost:4000/api').replace(/\/api\/?$/, '');
+  const fileBaseUrl = (import.meta.env.VITE_API_BASE || 'http://localhost:5000/api').replace(/\/api\/?$/, '');
   const [form, setForm] = useState({
     division: '',
     district: '',

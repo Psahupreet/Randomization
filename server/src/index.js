@@ -31,14 +31,29 @@ app.get('/api/options', (req, res) => {
   res.json(options);
 });
 
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 5000;
 
-mongoose.connect(process.env.MONGO_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true
-}).then(()=> {
-  console.log('Mongo connected');
-  app.listen(PORT, ()=> console.log('Server running on', PORT));
-}).catch(err => {
-  console.error('Mongo connect error', err);
-});
+async function startServer() {
+  try {
+    await mongoose.connect(process.env.MONGO_URI, {
+      dbName: process.env.MONGO_DB_NAME || 'kayakalp',
+      serverSelectionTimeoutMS: 10000,
+      family: 4
+    });
+
+    console.log('Mongo connected');
+    app.listen(PORT, () => console.log('Server running on', PORT));
+  } catch (err) {
+    console.error('Mongo connect error:', err.message);
+
+    if (err.cause) {
+      console.error('Mongo root cause:', err.cause);
+    }
+
+    console.error(
+      'Check your Atlas URI, database name, IP access list, and local network/antivirus SSL inspection settings.'
+    );
+  }
+}
+
+startServer();
